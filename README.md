@@ -24,7 +24,7 @@
   <a href="docs/architecture.md">技术架构</a> ·
   <a href="#一机多开多个账号">一机多开</a> ·
   <a href="docs/architecture.md#10-安全模型与已知限制">已知限制</a> ·
-  <a href="https://jidouqie.github.io/goldcage/">项目主页</a>
+  <a href="docs/index.html">项目主页</a>
 </p>
 
 > [!IMPORTANT]
@@ -35,7 +35,7 @@
 **本项目原生内置了给 AI Agent 使用的非交互全自动部署模式（`--auto` / `-Auto`）。** 如果你电脑上已有任何能操作终端的 AI 助手（**Claude Code、Codex、Cursor、Windsurf、Antigravity、OpenClaw** 等），**无需自己手动改配置或敲命令**——直接把下面这句话复制发给你的 AI，它就能自动帮你装好并验收整套环境：
 
 ```text
-请阅读 https://github.com/jidouqie/goldcage 的 README（按「给 AI Agent 的全自动部署指令」执行），在我的电脑上全自动完成 GoldCage 克隆、代理探测、镜像构建、容器启动、宿主机 hostrun 免密 SSH 对接与 box-check 自检，完成后告诉我本地访问地址和自检结果。
+请阅读本仓库 README（按「给 AI Agent 的全自动部署指令」执行），在我的电脑上全自动完成 GoldCage 克隆、代理探测、镜像构建、容器启动、宿主机 hostrun 免密 SSH 对接与 box-check 自检，完成后告诉我本地访问地址和自检结果。
 ```
 
 <details>
@@ -46,7 +46,7 @@
 1. **前置检查与克隆仓库**：
    - 确认本机已安装 **Docker Desktop**（未安装则提示用户先安装 Docker Desktop 与支持 SOCKS5/HTTP 混合端口的本机代理软件；已安装但未启动时，`--auto` 脚本会自动拉起 Docker Desktop）。
    - 若当前不在仓库目录内，克隆到用户代码目录（macOS 推荐 `~/code/goldcage`，Windows 推荐 `D:/code/goldcage` 或 `~/code/goldcage`）：
-     `git clone https://github.com/jidouqie/goldcage.git && cd goldcage`
+     `git clone https://github.com/Feilx-99/goldcage.git && cd goldcage`
 2. **执行一键非交互全自动部署**：
    - **macOS**：
      ```bash
