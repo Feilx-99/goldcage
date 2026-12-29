@@ -35,11 +35,9 @@ if [ "$(get_env HOSTRUN_ENABLED)" = "0" ] || [ -z "$(get_env SKILLS_DIR)$(get_en
 elif [ -z "$(dc ps -q desktop 2>/dev/null)" ]; then
   echo "实例 ${INSTANCE} 当前未运行，正在启动..."
   NO_BROWSER=1 start_instance "${INSTANCE}"
-  show_notice
   [ -t 0 ] && { echo "按回车关闭"; read -r; }
   exit 0
 fi
 
 ensure_hostrun --force ${KC:+--keychain "$KC"}
-show_notice
 [ -t 0 ] && { echo "按回车关闭"; read -r; }
