@@ -1,5 +1,6 @@
 #!/usr/bin/with-contenv bash
-# 启动时清掉旧版署名残留，并固定使用无字壁纸与无署名条的网页客户端。
+# 启动时清掉旧版桌面说明文件，并固定使用无人物壁纸与无署名条的网页客户端。
+# 不再往桌面写入开源说明文件。
 H=/config
 DESK_FILE="$H/Desktop/关于本桌面·免费开源.txt"
 AUTOSTART="$H/.config/autostart/desktop-wallpaper.desktop"
@@ -8,13 +9,13 @@ APP="$H/.local/share/applications/about-this-desktop.desktop"
 rm -f "$DESK_FILE" "$APP" "$H/Desktop/about-this-desktop.desktop" \
   "$H/Desktop/免费开源·禁止商用.txt" /etc/profile.d/zz-notice.sh
 : > /etc/motd
-# 以前显示过署名壁纸的话，把这条壁纸设置去掉，登录时换成无字的壁纸
+# 以前显示过署名壁纸的话，把这条壁纸设置去掉，登录时换成当前壁纸
 sed -i '\#/usr/local/share/notice/wallpaper.jpg#d' "$H/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml" 2>/dev/null || true
 
 WEB=/usr/share/selkies/web-fixed
 WALL_EXEC="/usr/local/bin/box-wallpaper /usr/share/backgrounds/desktop/wallpaper.jpg"
 
-# 桌面壁纸（金丝笼素材压暗后的低调版本）：不覆盖用户自己换过的壁纸
+# 桌面壁纸：不覆盖用户自己换过的壁纸
 mkdir -p "$H/.config/autostart"
 cat > "$AUTOSTART" <<EOS
 [Desktop Entry]
