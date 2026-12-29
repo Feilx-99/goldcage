@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.jpg" alt="GoldCage 的形象：关在金色鸟笼里的橙发少女「Claude 大小姐 · 金丝笼」" width="100%">
+  <img src="docs/assets/banner.jpg" alt="GoldCage" width="100%">
 </p>
 
 <h1 align="center">GoldCage · 金丝笼</h1>
@@ -459,10 +459,6 @@ hostrun --fixperms /workspace/code # macOS/Linux 下修复容器新建文件的�
 - **任何商业用途**：例如公司或个人用它开展业务、拿它做付费服务或付费产品、把它或修改版出售或打包出售。公司内部用于业务也算商业用途。
 
 需要商用授权或特殊书面许可，请先通过 GitHub 联系仓库维护者。以上只是通俗说明，一切以 [LICENSE](LICENSE) 与 [LICENSE-NO-AI-TRAINING](LICENSE-NO-AI-TRAINING) 原文为准。
-
-### 形象素材
-
-`docs/assets/` 里的图片是「Claude 大小姐 · 金丝笼」形象。这些图片不包含在上面的代码许可证里。
 
 ### 第三方软件
 
