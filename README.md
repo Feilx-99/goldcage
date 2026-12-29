@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.jpg" alt="GoldCage 的形象：关在金色鸟笼里的橙发少女「Claude 大小姐 · 金丝笼」" width="100%">
+  <img src="docs/assets/banner.jpg" alt="GoldCage" width="100%">
 </p>
 
 <h1 align="center">GoldCage · 金丝笼</h1>
@@ -24,18 +24,18 @@
   <a href="docs/architecture.md">技术架构</a> ·
   <a href="#一机多开多个账号">一机多开</a> ·
   <a href="docs/architecture.md#10-安全模型与已知限制">已知限制</a> ·
-  <a href="https://jidouqie.github.io/goldcage/">项目主页</a>
+  <a href="docs/index.html">项目主页</a>
 </p>
 
 > [!IMPORTANT]
-> **本方案免费、源码公开。** 作者 **jidouqie**，X / Bilibili / 抖音 / YouTube / 公众号 全网同名 **「吉豆茄」**，欢迎关注。
+> **本方案免费、源码公开。**
 
 ## 🤖 支持 AI 一键全自动部署（免手动配置）
 
 **本项目原生内置了给 AI Agent 使用的非交互全自动部署模式（`--auto` / `-Auto`）。** 如果你电脑上已有任何能操作终端的 AI 助手（**Claude Code、Codex、Cursor、Windsurf、Antigravity、OpenClaw** 等），**无需自己手动改配置或敲命令**——直接把下面这句话复制发给你的 AI，它就能自动帮你装好并验收整套环境：
 
 ```text
-请阅读 https://github.com/jidouqie/goldcage 的 README（按「给 AI Agent 的全自动部署指令」执行），在我的电脑上全自动完成 GoldCage 克隆、代理探测、镜像构建、容器启动、宿主机 hostrun 免密 SSH 对接与 box-check 自检，完成后告诉我本地访问地址和自检结果。
+请阅读本仓库 README（按「给 AI Agent 的全自动部署指令」执行），在我的电脑上全自动完成 GoldCage 克隆、代理探测、镜像构建、容器启动、宿主机 hostrun 免密 SSH 对接与 box-check 自检，完成后告诉我本地访问地址和自检结果。
 ```
 
 <details>
@@ -46,7 +46,7 @@
 1. **前置检查与克隆仓库**：
    - 确认本机已安装 **Docker Desktop**（未安装则提示用户先安装 Docker Desktop 与支持 SOCKS5/HTTP 混合端口的本机代理软件；已安装但未启动时，`--auto` 脚本会自动拉起 Docker Desktop）。
    - 若当前不在仓库目录内，克隆到用户代码目录（macOS 推荐 `~/code/goldcage`，Windows 推荐 `D:/code/goldcage` 或 `~/code/goldcage`）：
-     `git clone https://github.com/jidouqie/goldcage.git && cd goldcage`
+     `git clone https://github.com/Feilx-99/goldcage.git && cd goldcage`
 2. **执行一键非交互全自动部署**：
    - **macOS**：
      ```bash
@@ -203,7 +203,7 @@ cp proxy/sing-box.json.example proxy/sing-box.json
 >
 > **Windows 快捷方式（测试版）**：首次双击 `windows\start.bat` 时，脚本同样自动生成配置、实测代理、按系统缩放设置 `BOX_SCALE`、默认配置宿主机共享目录（优先 `D:/code` 等非系统盘），并通过一次管理员授权**自动安装启动 Windows 自带 OpenSSH Server、放行本机 22 端口防火墙、自动配置 `administrators_authorized_keys` 严格 ACL 权限、一键打通 `hostrun`**。启动完成后自动用 Chrome（没有时用 Edge）的独立应用窗口打开桌面并最大化。代理软件请用全局模式：规则模式下国内网站会直连，暴露真实 IP，双击 `windows\check.bat` 可以看到两个出口是否一致。
 >
-> **桌面图标**：第一次启动成功后，脚本会在桌面放一个「GoldCage 金丝笼」图标（Mac 上是一个小程序，Windows 上是浏览器快捷方式）。双击它直接用 Chrome（Windows 上没有 Chrome 时用 Edge）的独立窗口打开 `http://127.0.0.1:3000`，不经过脚本。容器常驻后台，所以请把 Docker Desktop 设成开机自启（Settings → General → Start Docker Desktop when you sign in）。端口或项目位置变了，下次启动会自动更新图标；把图标删掉后，脚本不会再放回来；作者自用时不放图标。
+> **桌面图标**：第一次启动成功后，脚本会在桌面放一个「GoldCage 金丝笼」图标（Mac 上是一个小程序，Windows 上是浏览器快捷方式）。双击它直接用 Chrome（Windows 上没有 Chrome 时用 Edge）的独立窗口打开 `http://127.0.0.1:3000`，不经过脚本。容器常驻后台，所以请把 Docker Desktop 设成开机自启（Settings → General → Start Docker Desktop when you sign in）。端口或项目位置变了，下次启动会自动更新图标；把图标删掉后，脚本不会再放回来。
 
 ### 3. 构建并启动
 
@@ -447,10 +447,6 @@ hostrun --fixperms /workspace/code # macOS/Linux 下修复容器新建文件的�
 
 ## 许可证
 
-Copyright © 2026 [jidouqie](https://github.com/jidouqie)。作者 jidouqie，X / Bilibili / 抖音 / YouTube / 公众号 全网同名「吉豆茄」，欢迎关注。
-
-镜像里多处写有署名声明（桌面壁纸、桌面说明文件、终端提示、网页客户端顶部、脚本输出）。二次分发时请保留署名。
-
 本项目自己的代码、脚本、配置和文档，由 **[PolyForm Noncommercial License 1.0.0](LICENSE)** 与 **[禁止 AI 训练语料附加协议（LICENSE-NO-AI-TRAINING）](LICENSE-NO-AI-TRAINING)** 共同授权（SPDX：`PolyForm-Noncommercial-1.0.0 AND LicenseRef-GoldCage-No-AI-Training-1.0`）。这是"源码公开、禁止商用、且禁止作为 AI 训练语料"的许可证，不属于 OSI 定义的开源许可证。
 
 **允许（免费）：**
@@ -462,11 +458,7 @@ Copyright © 2026 [jidouqie](https://github.com/jidouqie)。作者 jidouqie，X 
 - **任何形式的 AI / 机器学习训练用途（无论商用或非商用）**：严禁将本仓库的任何代码、脚本、文档或衍生内容用于大模型/代码模型/机器学习模型的预训练、微调、蒸馏、RLHF、合成数据生成，或抓取收录进任何 AI 训练语料库与数据集（详见 [LICENSE-NO-AI-TRAINING](LICENSE-NO-AI-TRAINING)，已声明保留全部 TDM 文本与数据挖掘权利）。
 - **任何商业用途**：例如公司或个人用它开展业务、拿它做付费服务或付费产品、把它或修改版出售或打包出售。公司内部用于业务也算商业用途。
 
-需要商用授权或特殊书面许可，请先通过 GitHub 联系作者 [jidouqie](https://github.com/jidouqie)。以上只是通俗说明，一切以 [LICENSE](LICENSE) 与 [LICENSE-NO-AI-TRAINING](LICENSE-NO-AI-TRAINING) 原文为准。
-
-### 形象素材
-
-`docs/assets/` 里的图片是「Claude 大小姐 · 金丝笼」形象，由 jidouqie 用 AI 生成，形象基于 B 站画师 ZipZipPipe 的「Claude娘」二创。这些图片不包含在上面的代码许可证里。
+需要商用授权或特殊书面许可，请先通过 GitHub 联系仓库维护者。以上只是通俗说明，一切以 [LICENSE](LICENSE) 与 [LICENSE-NO-AI-TRAINING](LICENSE-NO-AI-TRAINING) 原文为准。
 
 ### 第三方软件
 
